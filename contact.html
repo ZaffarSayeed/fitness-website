@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | FitLife</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h1>FitLife</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Fitness</a></li>
+    <li><a href="exercises.html">Exercises</a></li>
+    <li><a href="diet.html">Diet Plans</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <h2>Contact Us</h2>
+  <p>We’re here to guide you on your fitness journey</p>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="contact-grid">
+
+    <!-- LEFT INFO -->
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p>
+        Have questions about fitness, diet plans, or healthy lifestyle tips?
+        Reach out to us and our team will guide you in the right direction.
+      </p>
+
+      <div class="info-box">
+        <p><strong>📍 Address:</strong> Patna, India, Bihar</p>
+        <p><strong>📧 Email:</strong> abbaszaffar@gmail.com</p>
+        <p><strong>📞 Phone:</strong> +91 9334060207</p>
+      </div>
+
+      <div class="tips-box">
+        <h4>💡 Fitness Tips</h4>
+        <ul>
+          <li>Stay hydrated throughout the day</li>
+          <li>Exercise at least 30 minutes daily</li>
+          <li>Eat balanced meals</li>
+          <li>Get enough sleep</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="text" id="subject" placeholder="Subject">
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+      <!-- Success message -->
+      <div id="successMsg" class="success-popup">
+        ✅ Your message has been sent successfully!
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 FitLife | Health & Fitness | ZaffTech </p>
+</footer>
+
+<!-- JS -->
+<script>
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent default submission
+
+    // Get form values
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim() || 'Contact from FitLife';
+    const message = document.getElementById('message').value.trim();
+
+    // Basic validation
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!name || !email || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    if (!emailPattern.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    // Create mailto link
+    const mailtoLink = `mailto:syedrashidraza1977@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
+
+    // Open default email client
+    window.location.href = mailtoLink;
+
+    // Show success popup
+    successMsg.style.display = 'block';
+    setTimeout(() => { successMsg.style.display = 'none'; }, 3000);
+
+    // Reset form
+    form.reset();
+  });
+</script>
+</body>
+</html>
